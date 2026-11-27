@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /confirm.html
 
 Sitemap: https://rallyapp.ca/sitemap.xml
