@@ -41,13 +41,13 @@
 <main>
   <div class="brand">Rally<small>Singapore</small></div>
 
-  <section id="loading"><p class="muted">Loading your game…</p></section>
+  <section id="loading"><p class="muted">Loading…</p></section>
 
   <section id="game" hidden>
-    <h1>Was this the result?</h1>
+    <h1 id="title">Was this the result?</h1>
     <p class="muted" id="when"></p>
     <div class="card">
-      <div class="teams">
+      <div class="teams" id="teams">
         <div class="team" id="side-a"></div>
         <span class="vs">vs</span>
         <div class="team" id="side-b"></div>
@@ -63,12 +63,12 @@
     <div class="tick">✓</div>
     <h1 id="answered-title" style="font-size:24px">Thanks!</h1>
     <p class="muted" id="answered-text"></p>
-    <p class="muted">Want a level people trust, from games like this one? <a href="/">Get Rally</a></p>
+    <p class="muted">Want a level or pace people trust? <a href="/">Get Rally</a></p>
   </section>
 
   <section id="gone" class="card done" hidden>
     <h1 style="font-size:24px">This link doesn't work any more</h1>
-    <p class="muted">It may have expired (links last 7 days) or already been used. Ask your partner to send a new one.</p>
+    <p class="muted">It may have expired (links last 7 days) or already been used. Ask whoever sent it for a new one.</p>
   </section>
 </main>
 <script>
@@ -84,23 +84,42 @@
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error('request failed'))));
   const OUTCOME = { won_easy: 'won easily', won_close: 'won a close one', lost_close: 'lost a close one', lost_easy: 'lost' };
 
+  let kind = 'game';
   async function load() {
     if (!token) return show('gone');
     try {
-      const rows = await call('confirm_link_details', { token });
-      const g = rows[0];
-      if (!g || g.already_answered) return show('gone');
-      const a = g.side_a.join(' & '), b = g.side_b.join(' & ');
-      $('side-a').textContent = a; $('side-b').textContent = b;
-      const you = g.guest_side === 'a' ? $('side-a') : $('side-b');
-      you.classList.add('you');
-      const tag = document.createElement('small'); tag.textContent = 'Your side'; you.appendChild(tag);
-      $('result').textContent = g.score_a != null ? a + ' ' + g.score_a + '–' + g.score_b + ' ' + b : a + ' ' + OUTCOME[g.outcome];
-      const d = new Date(g.played_at);
-      $('when').textContent = d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' }) +
-        ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (g.court ? ' · ' + g.court : '');
-      show('game');
+      const g = (await call('confirm_link_details', { token }))[0];
+      if (g) return g.already_answered ? show('gone') : showGame(g);
+      const r = (await call('run_link_details', { token }))[0];
+      if (r && !r.already_answered) return showRun(r);
+      show('gone');
     } catch { show('gone'); }
+  }
+
+  function when(at, place) {
+    const d = new Date(at);
+    $('when').textContent = d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' }) +
+      ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (place ? ' · ' + place : '');
+  }
+
+  function showGame(g) {
+    const a = g.side_a.join(' & '), b = g.side_b.join(' & ');
+    $('side-a').textContent = a; $('side-b').textContent = b;
+    const you = g.guest_side === 'a' ? $('side-a') : $('side-b');
+    you.classList.add('you');
+    const tag = document.createElement('small'); tag.textContent = 'Your side'; you.appendChild(tag);
+    $('result').textContent = g.score_a != null ? a + ' ' + g.score_a + '–' + g.score_b + ' ' + b : a + ' ' + OUTCOME[g.outcome];
+    when(g.played_at, g.court);
+    show('game');
+  }
+
+  function showRun(r) {
+    kind = 'run';
+    $('title').textContent = 'Was this your run?';
+    $('teams').hidden = true;
+    $('result').textContent = Number(r.km) + ' km at ' + r.pace + ' /km · felt ' + r.felt + ' · with ' + r.runners.join(', ');
+    when(r.ran_at, r.spot);
+    show('game');
   }
 
   async function answer(agree) {
@@ -109,7 +128,7 @@
       const ok = await call('answer_confirm_link', { token, agree });
       if (!ok) return show('gone');
       $('answered-title').textContent = agree ? 'Confirmed. Thanks!' : 'Got it';
-      $('answered-text').textContent = agree ? 'The game is confirmed for your partner.' : 'We’ve marked this game as wrong, so it won’t count.';
+      $('answered-text').textContent = agree ? 'The ' + kind + ' is confirmed. Thanks for helping keep levels honest.' : 'We’ve marked this ' + kind + ' as wrong, so it won’t count.';
       show('answered');
     } catch { $('yes').disabled = $('no').disabled = false; }
   }
