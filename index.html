@@ -38,8 +38,8 @@
 :root{ /* Rally: black and red at night, white and red by day. One typeface, Archivo. */
   --bg:#0B0909; --surface:#151112; --soft:#1F191A; --rule:#2E2526;
   --ink:#FAF7F5; --ink-2:#CDC4C2; --muted:#948A88;
-  --felt:#F0443F; --felt-hi:#FF6A63; --felt-deep:#A81F1C; --on-felt:#1A0505; --on-mark:#FAF7F5; --ok:#9FD8AB; --err:#FF9C94;
-  --ink-rgb:250 247 245; --hero-rgb:7 6 6; --surf-rgb:21 17 18; --felt-rgb:240 68 63; --sh:1;
+  --felt:#EF3340; --felt-hi:#FF6B74; --felt-deep:#B01724; --on-felt:#1A0505; --on-mark:#FAF7F5; --ok:#9FD8AB; --err:#FF9C94;
+  --ink-rgb:250 247 245; --hero-rgb:7 6 6; --surf-rgb:21 17 18; --felt-rgb:239 51 64; --sh:1;
   --hero:#070606; --road:#2A2021; --river:#16212A; --park:#161D15;
   --font:Archivo,"Helvetica Neue",Arial,system-ui,sans-serif;
   --gutter:clamp(20px,5vw,76px); color-scheme:dark }
@@ -192,7 +192,7 @@ h1 span{display:block}
 
 </style>
 <style>
-.say,.how,.recap,.get{position:relative}
+.say,.how,.recap,.more,.get{position:relative}
 
 .how{padding:clamp(50px,9vh,120px) var(--gutter) 0}
 .how h2{margin-bottom:clamp(48px,9vh,110px)}
@@ -256,6 +256,21 @@ h1 span{display:block}
   .step:nth-child(even) .step-copy{order:0} .step:nth-child(odd) .step-copy,.recap-copy{justify-self:start} .step:nth-child(even) .ui{justify-self:start}
   .post-wrap{margin-top:8px}
 }
+.more{padding:clamp(110px,18vh,220px) var(--gutter) 0}
+.more h2{margin-bottom:clamp(20px,3vh,32px)}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,6vh,64px)}
+.card{padding:clamp(18px,2vw,28px);border-radius:26px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.card-ui{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:8px;min-height:104px;margin-bottom:clamp(18px,2vw,24px);padding:16px;border-radius:16px;background:var(--bg);font-size:15px;line-height:1.3}
+.card h3{margin-bottom:10px;font-size:clamp(23px,2vw,29px)}
+.card>p{max-width:30em;color:var(--ink-2)}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:var(--soft);font:600 14px/1 var(--font);color:var(--ink-2)}
+.chip.on{background:var(--felt);color:var(--on-felt)}
+.card-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;font-weight:650}
+.card-row em{display:block;margin-top:4px;font-style:normal;font-weight:500;font-size:13.5px;color:var(--muted)}
+.tog{flex:none;position:relative;width:48px;height:29px;border-radius:999px;background:var(--felt)} .tog::after{content:"";position:absolute;right:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff}
+.live{flex:none;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgb(var(--ink-rgb)/.08)}
+.more .fine{margin-top:clamp(22px,3vh,32px)}
+@media (max-width:820px){.more-grid{grid-template-columns:1fr}}
 #plan-map svg{cursor:crosshair;touch-action:manipulation}
 .ui-map .park{fill:rgba(126,176,92,.2);stroke:none} .ui-map .river{stroke:rgba(112,164,196,.3);stroke-width:9;stroke-linecap:round}
 .ui-hint{position:absolute;left:8px;bottom:8px;padding:5px 9px;border-radius:8px;background:rgb(var(--surf-rgb)/.8);font:600 12px/1 var(--font);color:var(--ink-2);pointer-events:none}
@@ -298,7 +313,7 @@ button.ui-btn{-webkit-appearance:none;appearance:none;border:0;width:100%;cursor
       </div>
     </li>
     <li class="step">
-      <div class="step-copy"><span class="step-n" aria-hidden="true">4</span><h3>Share the run</h3><p>Rally reads your distance and time from Apple Health and makes a card sized for Instagram Stories. You can add your route to it if you want.</p></div>
+      <div class="step-copy"><span class="step-n" aria-hidden="true">4</span><h3>Share the run</h3><p>Rally reads your distance and time from Apple Health and makes a card sized for Instagram Stories. If you run without a watch, your phone measures the run. You can add your route to the card if you want.</p></div>
       <div class="ui" role="img" aria-label="Illustration of Apple Health connected: the route, distance, time and pace brought in, and a place to add the group photo.">
         <p class="ui-title">Apple Health <span class="ok">Connected</span></p>
         <ul class="ui-pulled"><li><span>Route</span><b>Brought in</b></li><li><span>Distance</span><b data-b="km">7 km</b></li><li><span>Time</span><b data-b="time">43:45</b></li><li><span>Pace</span><b data-b="pace">6:15 /km</b></li></ul>
@@ -314,7 +329,7 @@ button.ui-btn{-webkit-appearance:none;appearance:none;border:0;width:100%;cursor
     <div class="recap-copy">
       <h2>A card for your Story.</h2>
       <p class="lede">It’s ready when you finish your run.</p>
-      <ul class="recap-points"><li>Your route, if you choose to add it</li><li>Distance, time and pace from Apple Health</li><li>How many Rally runners you passed</li></ul>
+      <ul class="recap-points"><li>Your route, if you choose to add it</li><li>Distance, time and pace from Apple Health, or measured by your phone</li><li>How many Rally runners you passed</li></ul>
     </div>
     <div class="post-wrap">
       <figure class="post" id="post" role="img" aria-label="Illustration of a recap post: six runners in a group photo in the morning sun with the route drawn over it, then the distance, time and pace, and the six people who ran.">
@@ -392,6 +407,41 @@ main{position:relative}
 .dock-km[hidden]{display:none}
 
 </style>
+<section class="more" id="more">
+  <h2>Also in Rally.</h2>
+  <p class="lede">A few things that make it easier to say hi, and safer to run on your own.</p>
+  <div class="more-grid">
+    <article class="card">
+      <div class="card-ui" role="img" aria-label="Illustration: kinds of music to pick from, with techno and K-pop picked.">
+        <span class="chip on">Techno</span><span class="chip on">K-pop</span><span class="chip">House</span><span class="chip">Indie</span><span class="chip">Hip-hop</span><span class="chip">Podcasts</span>
+      </div>
+      <h3>Music you run to</h3>
+      <p>Pick up to three kinds of music you run to. If someone you passed picked the same, Rally tells you. You can add a playlist link to your profile, and see what your city is running to this week.</p>
+    </article>
+    <article class="card">
+      <div class="card-ui" role="img" aria-label="Illustration: the women only switch turned on, for a verified member.">
+        <p class="card-row"><span>Women only<em>Verified with an ID and face check</em></span><i class="tog"></i></p>
+      </div>
+      <h3>Women only</h3>
+      <p>Women can switch this on so that only other verified women see them, pass them or invite them. Verifying is a quick ID and face check done by a verification service. Rally never sees your ID or your selfie, only the result.</p>
+    </article>
+    <article class="card">
+      <div class="card-ui" role="img" aria-label="Illustration: the three cheers you can send. Hey, Nice pace and Strong.">
+        <span class="chip">👋 Hey</span><span class="chip on">🔥 Nice pace</span><span class="chip">👏 Strong</span>
+      </div>
+      <h3>Cheers</h3>
+      <p>Send a Hey, a Nice pace or a Strong to someone you passed. It’s a friendly hello, like a nod on the path. One per person a week, and nobody owes anyone a reply.</p>
+    </article>
+    <article class="card">
+      <div class="card-ui" role="img" aria-label="Illustration: a run guardian who can see where you are until you end your run.">
+        <p class="card-row"><span>Sana is your run guardian<em>Can see where you are until you end the run</em></span><i class="live"></i></p>
+      </div>
+      <h3>A run guardian</h3>
+      <p>Choose one person you trust. They can see where you are while you’re on a run, and only then. It stops when you end the run. Rally can also check on you after a time you set.</p>
+    </article>
+  </div>
+  <p class="fine">These are illustrations with sample data. Women only and the run guardian stay off unless you turn them on.</p>
+</section>
 <section class="get" id="get">
   <div class="get-grid">
     <div>
@@ -533,7 +583,7 @@ main{position:relative}
   // with the reader. It is orange on the dark page and cream where it crosses orange, it goes round the cards in the margins the way a route
   // goes round city blocks, and it ends on the orange disc by drawing the line in the Rally mark. Without motion, the route is simply drawn.
   (() => {
-    const main = $('main'), ball = $('.get-ball'), steps = $$('.step'), note = $('.sample'), card = $('.post-wrap'), words = $('.recap-copy'), recapGrid = $('.recap-grid'), getGrid = $('.get-grid'), dockKm = $('#dock-km');
+    const main = $('main'), ball = $('.get-ball'), steps = $$('.step'), note = $('.sample'), card = $('.post-wrap'), words = $('.recap-copy'), recapGrid = $('.recap-grid'), getGrid = $('.get-grid'), more = $('#more'), dockKm = $('#dock-km');
     if (!main || !ball || !steps.length || !card || !words || !recapGrid || !getGrid || !doc.createElementNS) return;
     const NS = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = doc.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
     // the same line three times over: on the page, on the orange field, on the disc
@@ -554,7 +604,7 @@ main{position:relative}
       const nt = note ? at(note) : null, rg = at(recapGrid), gg = at(getGrid), pw = at(card), rc = at(words), beside = pw.l > rc.r - 4 || rc.l > pw.r - 4;
       right = beside ? (pw.l + pw.r) / 2 > W / 2 : !right;
       cross(nt ? (prev + nt.t) / 2 : prev + 30, right ? xR : xL); // out to the margin before the small print, and down past the recap
-      cross((rg.b + gg.t) / 2, right ? xL : xR); // over to the other margin for the last stretch
+      cross((rg.b + (more ? at(more).t + parseFloat(getComputedStyle(more).paddingTop) : gg.t)) / 2, right ? xL : xR); // over to the other margin for the last stretch
       const sx = bl.l + 8 * k, sy = bl.t + 22.5 * k; cross(bl.b + 22, sx); pts.push([sx, sy]); // under the disc, then up into it to where the mark's line begins
       let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
       for (let i = 1; i < pts.length - 1; i++) { const a = pts[i - 1], b = pts[i], c = pts[i + 1], la = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, lc = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, r = Math.min(26, la / 2, lc / 2);
