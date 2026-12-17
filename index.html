@@ -69,7 +69,7 @@ a{color:inherit} :focus-visible{outline:2px solid var(--felt);outline-offset:3px
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important} html{scroll-behavior:auto}}
 
 </style>
-<script data-goatcounter="https://rallyapp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0d0da9cc-3241-4b87-a69e-93fc75ae646d" data-domains="rallyapp.ca,www.rallyapp.ca"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -91,7 +91,7 @@ a{color:inherit} :focus-visible{outline:2px solid var(--felt);outline-offset:3px
 </style>
 <header class="bar" id="bar">
   <a class="logo" href="#top" aria-label="Rally home"><svg aria-hidden="true"><use href="#mark"/></svg>Rally</a>
-  <a class="pill pill-solid" href="#get">Join the waitlist</a>
+  <a class="pill pill-solid" href="#get" data-umami-event="waitlist-open" data-umami-event-place="top bar">Join the waitlist</a>
 </header>
 
 <div class="page">
@@ -169,7 +169,7 @@ h1 span{display:block}
     <div class="hero-copy">
       <h1><span>You pass the same</span> <span>runners every week.</span> <span>Now you can say hi.</span></h1>
       <p class="hero-sub">On one run along the Singapore River we passed about 200 runners. Lots of nods, a few fist bumps, and we had no idea who any of them were. Rally buzzes your phone when another Rally runner goes by, and shows you who it was afterwards.</p>
-      <p class="hero-cta"><a class="pill pill-solid" href="#get">Join the waitlist</a><a class="pill pill-ghost" href="#how">How it works</a></p>
+      <p class="hero-cta"><a class="pill pill-solid" href="#get" data-umami-event="waitlist-open" data-umami-event-place="hero">Join the waitlist</a><a class="pill pill-ghost" href="#how" data-umami-event="how-it-works">How it works</a></p>
     </div>
     <div class="buzz" role="img" aria-label="Illustration: your phone buzzes as Maya runs past at 6:10 per kilometre, and Dev sends you a cheer.">
       <p class="buzz-card b1"><b>M</b><span><strong>You just passed Maya</strong><em>6:10 /km · tap to cheer</em></span><i class="buzz-ring"></i></p>
@@ -266,6 +266,7 @@ h1 span{display:block}
 .chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:var(--soft);font:600 14px/1 var(--font);color:var(--ink-2)}
 .chip.on{background:var(--felt);color:var(--on-felt)}
 .card-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;font-weight:650}
+.card-row .chip{flex:none;white-space:nowrap}
 .card-row em{display:block;margin-top:4px;font-style:normal;font-weight:500;font-size:13.5px;color:var(--muted)}
 .tog{flex:none;position:relative;width:48px;height:29px;border-radius:999px;background:var(--felt)} .tog::after{content:"";position:absolute;right:3px;top:3px;width:23px;height:23px;border-radius:50%;background:#fff}
 .live{flex:none;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgb(var(--ink-rgb)/.08)}
@@ -288,7 +289,7 @@ button.ui-btn{-webkit-appearance:none;appearance:none;border:0;width:100%;cursor
   <h2>How it works</h2>
   <ol class="steps">
     <li class="step">
-      <div class="step-copy"><span class="step-n" aria-hidden="true">1</span><h3>Just run</h3><p>Tap Start and put your phone in your pocket. You don’t plan a route or look at a screen. Rally only does something when another Rally runner is close.</p></div>
+      <div class="step-copy"><span class="step-n" aria-hidden="true">1</span><h3>Just run</h3><p>Tap Start and put your phone in your pocket. You don’t plan a route or look at a screen. Rally only does something when another Rally runner is close. If you forget to end your run, it reminds you once you’ve stood still for 20 minutes.</p></div>
       <div class="ui" id="plan">
         <div class="ui-map" id="plan-map"><svg viewBox="0 0 312 140" role="img" aria-label="A small map with a route on it. Tap or click to trace your usual route."><rect class="park" x="195" y="65" width="78" height="39" rx="8"/><path class="river" d="M-6 134C60 124 120 138 190 130S280 118 320 124"/><path id="route" pathLength="100" stroke-linecap="round" stroke-linejoin="round" d="M34.0 106.0L34.0 64.0Q34.0 58.0 40.0 58.0L82.0 58.0Q88.0 58.0 88.0 52.0L88.0 32.0Q88.0 26.0 94.0 26.0L164.0 26.0Q170.0 26.0 170.0 32.0L170.0 44.0Q170.0 50.0 176.0 50.0L230.0 50.0Q236.0 50.0 241.4 52.5L249.1 56.0Q262.0 62.0 271.0 73.0L272.0 74.2Q280.0 84.0 276.0 96.0L276.0 96.0Q272.0 108.0 260.5 113.3L259.0 114.0Q246.0 120.0 231.8 117.9L221.8 116.4Q206.0 114.0 190.2 116.5L183.8 117.5Q168.0 120.0 152.3 116.9L143.7 115.1Q128.0 112.0 112.2 114.6L107.8 115.4Q92.0 118.0 76.3 115.1L72.8 114.4Q60.0 112.0 47.0 112.0L40.0 112.0Q34.0 112.0 34.0 106.0Z"/><circle class="dot lead" id="route-start" r="5.5" cx="34.0" cy="106.0"/></svg><span class="ui-hint" id="plan-hint">Tap the map to trace your usual route</span></div>
         <p class="ui-title"><b style="font-weight:inherit">Your usual loop</b><button type="button" class="ui-reset" id="plan-reset" hidden>Reset</button></p>
@@ -305,7 +306,7 @@ button.ui-btn{-webkit-appearance:none;appearance:none;border:0;width:100%;cursor
       </div>
     </li>
     <li class="step">
-      <div class="step-copy"><span class="step-n" aria-hidden="true">3</span><span class="soon">Coming first to Singapore</span><h3>See who you passed</h3><p>After your run you get a list of the Rally runners you passed, with their name, photo and pace, and anything you have in common, like pace or the music you run to. If you’d like to run with one of them, send an invite.</p></div>
+      <div class="step-copy"><span class="step-n" aria-hidden="true">3</span><span class="soon">Coming first to Singapore</span><h3>See who you passed</h3><p>After your run you get a list of the Rally runners you passed, with their name, photo and pace, and anything you have in common, like pace or the music you run to. Open one to see how many times you crossed paths this week and when you last passed. If you’d like to run with one of them, send an invite.</p></div>
       <div class="ui">
         <p class="ui-title">Runners you passed <span id="going">4 today</span></p>
         <ul class="ui-who"><li><b>M</b><span>Maya<em>Cheered you</em></span><i>6:10 /km</i></li><li><b>D</b><span>Dev</span><i>6:15 /km</i></li><li><b>S</b><span>Sana</span><i>6:30 /km</i></li><li><b>L</b><span>Luc</span><i>6:00 /km</i></li></ul>
@@ -437,7 +438,21 @@ main{position:relative}
         <p class="card-row"><span>Sana is your run guardian<em>Can see where you are until you end the run</em></span><i class="live"></i></p>
       </div>
       <h3>A run guardian</h3>
-      <p>Choose one person you trust. They can see where you are while you’re on a run, and only then. It stops when you end the run. Rally can also check on you after a time you set.</p>
+      <p>Choose one person you trust. They can see where you are while you’re on a run, and only then. It stops when you end the run. If you tap I need help, or miss a check-in time you set, they get a Time Sensitive alert, which iPhone lets through Do Not Disturb unless they’ve switched that off.</p>
+    </article>
+    <article class="card">
+      <div class="card-ui" role="img" aria-label="Illustration: Rally suggesting a pace of 5:50 per kilometre from your latest runs, next to a saved pace of 6:15.">
+        <p class="card-row"><span>Your latest runs are around 5:50 /km<em>Saved easy pace 6:15 /km</em></span><span class="chip on">Use 5:50</span></p>
+      </div>
+      <h3>Your pace, your call</h3>
+      <p>Set the easy pace you could chat at. It’s what runners you pass see next to your name. After a couple of runs, Rally tells you if your runs show a different pace, and you choose whether to change it. It never changes by itself.</p>
+    </article>
+    <article class="card">
+      <div class="card-ui" role="img" aria-label="Illustration: who can find you. Only runners you passed, while Say hi is on.">
+        <p class="card-row"><span>Who can find you<em>Runners you passed, with Say hi on</em></span><i class="tog"></i></p>
+      </div>
+      <h3>No directory, no search</h3>
+      <p>There’s no list of runners to scroll through and nobody can look you up. You show up for the Rally runners you actually passed, and only when you both had Say hi on. Profile photos are checked before anyone else sees them, and you can block or report anyone.</p>
     </article>
   </div>
   <p class="fine">These are illustrations with sample data. Women only and the run guardian stay off unless you turn them on.</p>
@@ -540,6 +555,8 @@ main{position:relative}
         body: JSON.stringify({ email, city: form.city.value.trim() || null }) });
       if (!res.ok) { const body = await res.json().catch(() => ({})); throw new Error(body.message || 'Something went wrong. Try again.'); }
       form.classList.add('done');
+      // Counted in Umami with whether a city was typed. Never the email or the city itself.
+      try { window.umami && window.umami.track('waitlist-joined', { city_given: form.city.value.trim() ? 'yes' : 'no' }); } catch (_) {}
       say('You’re on the list. We’ll email you when Rally runs start in your city.', 'ok');
     } catch (err) {
       say(err.message && err.message.length < 120 ? err.message : 'Couldn’t join right now. Try again in a moment.', 'err');
